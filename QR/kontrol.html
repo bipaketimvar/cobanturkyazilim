@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TikTok LIVE Kontrol Paneli</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="control-page">
+
+<header class="control-header">
+    <div>
+        <div class="eyebrow">TIKTOK LIVE</div>
+        <h1>Yayın Kontrol Paneli</h1>
+        <p>Buradaki değişiklikler yayın ekranına anında yansır.</p>
+    </div>
+
+    <div class="header-actions">
+        <a href="screen.html" target="_blank" class="secondary link-btn">
+            Yayın Ekranını Aç
+        </a>
+        <div class="status" id="syncStatus">
+            <span></span> Yerel bağlantı
+        </div>
+    </div>
+</header>
+
+<main class="control-grid">
+
+    <!-- HEDİYE EKLEME -->
+    <section class="panel">
+        <h2>🎁 Hediye Ekle</h2>
+
+        <form id="giftForm">
+            <label>
+                İzleyici adı
+                <input id="viewer" list="recentViewers" placeholder="Örn. heaven 100j" autocomplete="off">
+                <datalist id="recentViewers"></datalist>
+            </label>
+
+            <label>
+                Hediye
+                <select id="gift"></select>
+            </label>
+
+            <div class="two">
+                <label>
+                    Adet
+                    <input id="qty" type="number" min="1" value="1">
+                </label>
+
+                <label>
+                    TL değeri / adet
+                    <input id="price" type="number" min="0" step="0.01" value="0.25">
+                </label>
+            </div>
+
+            <div class="quick-qty" aria-label="Hızlı adet seçimi">
+                <button type="button" class="chip-btn" data-qty="1">x1</button>
+                <button type="button" class="chip-btn" data-qty="5">x5</button>
+                <button type="button" class="chip-btn" data-qty="10">x10</button>
+                <button type="button" class="chip-btn" data-qty="50">x50</button>
+            </div>
+
+            <button class="primary" type="submit" id="addGift">
+                Hediyeyi Ekle
+            </button>
+        </form>
+
+        <div class="hint">
+            Enter tuşuyla hızlı ekleyebilir, hediye değerlerini kendin belirleyebilirsin.
+        </div>
+    </section>
+
+    <!-- EN ÇOK KOMBO GÜL (YENİ EKLENEN ALAN) -->
+    <section class="panel">
+        <h2>🌹 En Çok Kombo Gül</h2>
+
+        <form id="comboRoseForm">
+            <div class="two">
+                <label>
+                    İzleyici adı
+                    <input id="comboRoseViewer" list="recentViewers" placeholder="Örn. Ahmet" autocomplete="off">
+                </label>
+
+                <label>
+                    Kombo gül adedi
+                    <input id="comboRoseCount" type="number" min="1" placeholder="Örn. 150">
+                </label>
+            </div>
+
+            <button id="saveComboRose" class="primary" type="submit">
+                Kombo Gül Bilgisini Güncelle
+            </button>
+        </form>
+
+        <div class="hint">
+            Yayın ekranındaki "En Çok Kombo Gül" alanını manuel olarak günceller.
+        </div>
+    </section>
+
+    <!-- HEDEF ARTIRMA -->
+    <section class="panel">
+        <h2>🚀 Hedef Artır</h2>
+
+        <div class="goal-buttons" id="goalButtons"></div>
+
+        <form id="goalForm">
+            <label>
+                Hedef adı
+                <input id="goalName" placeholder="Örn. ARTIR">
+            </label>
+
+            <label>
+                Manuel hedef artışı
+                <input id="goalAmount" type="number" value="1" min="1">
+            </label>
+
+            <button id="addGoal" class="primary" type="submit">
+                Hedefe Ekle
+            </button>
+        </form>
+    </section>
+
+    <!-- HEDİYE FİYATLARI -->
+    <section class="panel">
+        <h2>💰 Hediye Fiyatları</h2>
+
+        <div id="giftEditor"></div>
+
+        <button id="savePrices" class="secondary" type="button">
+            Fiyatları Kaydet
+        </button>
+    </section>
+
+    <!-- YAYIN ÖZETİ -->
+    <section class="panel">
+        <h2>📊 Yayın Özeti</h2>
+
+        <div class="stats">
+            <div>
+                <small>Toplam</small>
+                <strong id="controlTotal">0,00 TL</strong>
+            </div>
+
+            <div>
+                <small>Hediye adedi</small>
+                <strong id="giftCount">0</strong>
+            </div>
+
+            <div>
+                <small>Destekçi</small>
+                <strong id="viewerCount">0</strong>
+            </div>
+        </div>
+
+        <div class="summary-actions">
+            <button id="undoLast" class="secondary" type="button">
+                Son İşlemi Geri Al
+            </button>
+
+            <button id="reset" class="danger" type="button">
+                Yayını Sıfırla
+            </button>
+        </div>
+
+        <div class="hint">
+            Sıfırlama toplam kazancı ve hedef sayaçlarını temizler.
+        </div>
+    </section>
+
+    <!-- SON İŞLEMLER -->
+    <section class="panel history-panel">
+        <h2>📜 Son Eklenenler</h2>
+
+        <div id="history" class="history"></div>
+    </section>
+
+</main>
+
+<script src="app.js"></script>
+<script>
+LivePanel.startControl();
+</script>
+
+</body>
+</html>
